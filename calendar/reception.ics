@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sarath and Hasika Wedding//EN
+BEGIN:VEVENT
+UID:reception-sarath-hasika-2027@wedding
+DTSTAMP:20261209T000000Z
+DTSTART:20270131T123000Z
+DTEND:20270131T163000Z
+SUMMARY:Wedding Reception - Sarath & Hasika
+LOCATION:Brindavan Auditorium, Coimbatore
+DESCRIPTION:Reception: Dinner, music and blessings. Sunday 31 January 2027, 6:00 PM - 10:00 PM\n\nWebsite: https://YOUR-WEDDING-WEBSITE.com
+URL:https://YOUR-WEDDING-WEBSITE.com
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Reminder: Wedding Reception is tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR

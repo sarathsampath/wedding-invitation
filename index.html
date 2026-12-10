@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarath & Hasika · Wedding Invitation</title>
+<meta name="description" content="You are invited to the wedding of Sarath & Hasika — Reception on 31 January 2027, Muhurtham on 1 February 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ee;
+    --paper:#f3ecdd;
+    --sage:#8aa283;
+    --leaf:#4f7450;
+    --green:#2f5a3c;
+    --brown:#5e4128;
+    --gold:#b8905a;
+    --maroon:#7a2e33;
+    --line:rgba(184,144,90,.5);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--cream);color:var(--brown);
+    font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.5;
+    overflow-x:hidden;
+  }
+  .caps{font-family:'Montserrat',sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;font-weight:500}
+  .script{font-family:'Great Vibes',cursive;font-weight:400}
+  h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,6vw,4rem);margin:.1em 0 .3em;color:var(--green);line-height:1.1}
+  p{margin:.6em 0}
+  a{color:inherit}
+
+  /* ---------- Opening envelope ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at center,#fffdf8 0%,var(--paper) 70%);
+    transition:transform 1.3s cubic-bezier(.7,0,.2,1), opacity 1.3s ease;
+  }
+  #intro .seal{
+    width:170px;height:170px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#a8373f,var(--maroon));
+    color:#f7e7d0;font-family:'Great Vibes',cursive;font-size:2.7rem;line-height:1;
+    padding:0 18px;box-sizing:border-box;white-space:nowrap;text-align:center;overflow:visible;
+    box-shadow:0 12px 30px rgba(122,46,51,.35), inset 0 0 0 6px rgba(255,255,255,.12);
+    animation:sealIn 1.2s cubic-bezier(.2,1.4,.4,1) both, breathe 3.5s ease-in-out 1.4s infinite;
+    cursor:pointer;border:0;
+  }
+  #intro .intro-title{margin-top:28px;text-align:center}
+  #intro .intro-title .script{font-size:clamp(2.4rem,7vw,4rem);color:var(--green);display:block;margin-top:6px}
+  #intro button.open-btn{
+    margin-top:30px;background:transparent;border:1px solid var(--gold);color:var(--brown);
+    padding:14px 34px;border-radius:40px;cursor:pointer;transition:all .4s ease;
+  }
+  #intro button.open-btn:hover{background:var(--brown);color:var(--cream)}
+  body.opened #intro{transform:translateY(-102%);opacity:0;pointer-events:none}
+
+  /* ---------- Floating petals & butterflies ---------- */
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+  .petal{
+    position:absolute;top:-60px;width:14px;height:20px;
+    background:radial-gradient(ellipse at 30% 30%,#fbe4e6 0%,#e8b5bb 60%,#d69aa2 100%);
+    border-radius:0 100% 0 100%;opacity:.7;
+    animation:fall linear infinite;
+  }
+  .petal.leaf{
+    background:radial-gradient(ellipse at 30% 30%,#c8dcb8 0%,#8aa283 70%,#6b8a63 100%);
+    border-radius:0 100% 0 100%;
+  }
+  @keyframes fall{
+    0%{transform:translate3d(0,0,0) rotate(0deg)}
+    50%{transform:translate3d(40px,50vh,0) rotate(180deg)}
+    100%{transform:translate3d(-30px,110vh,0) rotate(360deg)}
+  }
+  .butterfly{position:fixed;z-index:4;width:44px;height:30px;pointer-events:none;opacity:.8;animation:flutter 16s ease-in-out infinite}
+  .butterfly.b1{top:12%;left:-60px;animation-delay:0s}
+  .butterfly.b2{top:58%;left:-60px;animation-delay:-8s;width:31px;height:21px}
+  @keyframes flutter{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(35vw,-40px)}
+    50%{transform:translate(70vw,20px)}
+    75%{transform:translate(105vw,-30px)}
+    100%{transform:translate(130vw,0)}
+  }
+  .wing{transform-origin:center;animation:wingFlap .6s ease-in-out infinite alternate}
+  @keyframes wingFlap{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+
+  /* ---------- Botanical decoration ---------- */
+  .vine{position:absolute;pointer-events:none;opacity:.9}
+  .vine path{fill:none;stroke:var(--sage);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 3.5s ease forwards}
+  .vine .leaf-s{fill:#a9c19b;opacity:.85;transform-origin:center;animation:sway 6s ease-in-out infinite alternate}
+  .vine .leaf-s:nth-of-type(2n){animation-duration:7.5s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+  .vine.tl{top:0;left:0;width:260px}
+  .vine.tr{top:0;right:0;width:260px;transform:scaleX(-1)}
+  .vine.bl{bottom:0;left:0;width:260px;transform:scaleY(-1)}
+  .vine.br{bottom:0;right:0;width:260px;transform:scale(-1,-1)}
+  .leaf-frond{position:absolute;bottom:-20px;width:220px;opacity:.55;pointer-events:none}
+  .leaf-frond.left{left:-40px}
+  .leaf-frond.right{right:-40px;transform:scaleX(-1)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:90px 20px;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.9) 0%,rgba(250,246,238,0) 60%),
+      var(--cream);
+  }
+  body:not(.opened) .hero *{animation-play-state:paused}
+  .hero .caps{color:var(--brown);opacity:0;animation:fadeUp 1.2s ease .4s forwards}
+  .hero .invite-line{margin-top:18px;font-size:1.25rem;opacity:0;animation:fadeUp 1.2s ease .9s forwards}
+  .hero .host{margin-top:6px;font-size:1.15rem;font-style:italic;opacity:0;animation:fadeUp 1.2s ease 1.2s forwards}
+  .names{
+    font-family:'Great Vibes',cursive;font-size:clamp(4rem,13vw,9rem);line-height:1.05;color:var(--brown);
+    margin:.1em 0 .05em;text-shadow:0 3px 12px rgba(94,65,40,.12);
+    opacity:0;animation:fadeUp 1.6s ease 1.5s forwards;
+  }
+  .names .amp{color:var(--maroon);font-size:.7em;vertical-align:.05em}
+  .hero .tagline{font-size:1.2rem;font-style:italic;margin-top:10px;opacity:0;animation:fadeUp 1.2s ease 2.2s forwards}
+  .date-band{
+    margin-top:38px;display:flex;align-items:center;gap:22px;justify-content:center;flex-wrap:wrap;
+    opacity:0;animation:fadeUp 1.2s ease 2.6s forwards;
+  }
+  .date-band .side{width:90px;height:1px;background:var(--gold)}
+  .date-band .big{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;color:var(--green)}
+  .date-band .mini{font-family:'Montserrat',sans-serif;letter-spacing:.25em;font-size:.72rem;text-transform:uppercase}
+  .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:.7rem;opacity:.6}
+  .scroll-cue span{display:block;width:1px;height:38px;background:var(--gold);margin:8px auto 0;animation:drip 2s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes sealIn{from{transform:scale(.2) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+  /* ---------- Generic sections & reveal ---------- */
+  section{position:relative}
+  .section{max-width:980px;margin:0 auto;padding:110px 24px;text-align:center;box-sizing:border-box;width:100%}
+  .divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 30px;color:var(--gold)}
+  .divider::before,.divider::after{content:"";width:70px;height:1px;background:var(--gold)}
+  .divider i{font-style:normal;font-size:1.1rem}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1.1s ease, transform 1.1s ease}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.15s}.reveal.d2{transition-delay:.3s}.reveal.d3{transition-delay:.45s}
+
+  /* ---------- Countdown ---------- */
+  .countdown{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:30px}
+  .cd-box{
+    min-width:110px;padding:22px 14px;border:1px solid var(--line);border-radius:4px 40px 4px 40px;
+    background:rgba(255,255,255,.6);box-shadow:0 8px 24px rgba(94,65,40,.06);
+  }
+  .cd-box b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;color:var(--green);line-height:1}
+  .cd-box small{font-family:'Montserrat',sans-serif;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase}
+  .cd-box b.tick{animation:tick .4s ease}
+  @keyframes tick{from{transform:translateY(-6px);opacity:.3}to{transform:none;opacity:1}}
+
+  /* ---------- Couple ---------- */
+  .couple-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:20px}
+  .photo{
+    position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;
+    background:linear-gradient(160deg,#eef3e8,#d9e3cf 60%,#e9dcc3);
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  }
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease, filter 1.2s ease;
+    filter:sepia(.22) saturate(1.08) contrast(1.03);            /* fallback where SVG filters are unsupported */
+    filter:url(#painterly) sepia(.12);                            /* painted, watercolour-style look */
+  }
+  .photo:hover img{transform:scale(1.04);filter:url(#painterly) saturate(1.1) brightness(1.02)}
+  .photo::after{                                                 /* paper vignette and wash edge */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse at center,transparent 55%,rgba(94,65,40,.28) 100%),
+      linear-gradient(180deg,rgba(243,236,221,.18),transparent 30%,transparent 70%,rgba(243,236,221,.22));
+    mix-blend-mode:multiply;
+  }
+  .photo img + span{display:none}   /* hide the label once a photo is loaded */
+  .photo span{position:relative;z-index:1;font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);padding:10px}
+  .arch{border-radius:200px 200px 6px 6px}
+  .couple-card h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:2.6rem;margin:12px 0 0;color:var(--maroon)}
+  .couple-card p{font-size:1.05rem;color:var(--brown)}
+  .heart{font-size:2.6rem;color:var(--gold);grid-column:1/-1;margin:-10px 0 -10px;animation:breathe 2.5s ease-in-out infinite}
+
+  /* ---------- Events ---------- */
+  .events{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px}
+  .event{
+    position:relative;padding:50px 34px 40px;background:rgba(255,255,255,.65);
+    border:1px solid var(--line);border-radius:8px 90px 8px 90px;
+    box-shadow:0 18px 40px rgba(94,65,40,.08);transition:transform .6s ease, box-shadow .6s ease;
+  }
+  .event:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(94,65,40,.14)}
+  .event .ornament{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--cream);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:1.1rem}
+  .event h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:3rem;color:var(--green);margin:8px 0 4px;line-height:1.1}
+  .event .weekday{font-family:'Montserrat',sans-serif;letter-spacing:.25em;text-transform:uppercase;font-size:.75rem;color:var(--maroon)}
+  .event .date{font-size:2.4rem;font-weight:600;margin:6px 0;color:var(--brown);line-height:1.1}
+  .event .time{font-size:1.4rem;font-style:italic;margin:6px 0 14px}
+  .event .venue{font-weight:600;font-size:1.2rem;margin:0}
+  .event .addr{font-size:1rem;opacity:.85;margin-top:2px}
+  .event .notes{font-size:1rem;opacity:.8;margin:14px 0 0;font-style:italic}
+  .event .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .btn{
+    display:inline-block;text-decoration:none;font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    padding:12px 22px;border-radius:40px;border:1px solid var(--gold);color:var(--brown);transition:all .35s ease;background:transparent;cursor:pointer;
+  }
+  .btn:hover{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+  .btn.solid{background:var(--green);color:#fff;border-color:var(--green)}
+  .btn.solid:hover{background:var(--brown);border-color:var(--brown)}
+
+  .scan{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scan img{background:#fff;padding:8px;border:1px solid var(--line);border-radius:6px;max-width:170px;height:auto}
+  .scan p{margin:0;color:var(--maroon);font-size:.66rem}
+
+  /* ---------- Painted (art) photos ---------- */
+  .photo img.art{filter:none}
+  .photo img.art{filter:saturate(1.05)}
+  .hero-art{position:relative;width:min(72vw,340px);margin:34px auto 58px;opacity:0;animation:fadeUp 1.6s ease 1.5s forwards}
+  .hero-art .arch-frame{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:200px 200px 10px 10px;
+    border:1px solid var(--line);box-shadow:0 24px 50px rgba(94,65,40,.2)}
+  .hero-art img{width:100%;height:100%;object-fit:cover;display:block;animation:drift 16s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1%)}}
+  .hero-mono{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-family:'Great Vibes',cursive;
+    font-size:3.6rem;line-height:1;color:var(--maroon);background:var(--cream);padding:6px 22px 2px;border-radius:40px;
+    box-shadow:0 6px 18px rgba(94,65,40,.12);white-space:nowrap}
+  .couple-feature{max-width:620px;margin:20px auto 0}
+  .photo.wide{aspect-ratio:4/3;border-radius:6px 160px 6px 160px}
+  .couple-caption{font-size:2.6rem;color:var(--maroon);margin:14px 0 0}
+
+  /* ---------- Gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+  .gallery .photo{aspect-ratio:4/5;border-radius:4px 60px 4px 60px}
+  .gallery .photo:nth-child(2){transform:translateY(28px)}
+
+  /* ---------- Info ---------- */
+  .info-grid{display:grid;grid-template-columns:minmax(0,380px);justify-content:center;gap:22px;margin-top:30px}
+  .info{padding:30px 24px;border-top:1px solid var(--gold);background:rgba(255,255,255,.5)}
+  .info h4{font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--maroon);margin:0 0 10px;font-weight:600}
+  .info p{margin:0;font-size:1.05rem}
+  .swatches{display:flex;gap:10px;justify-content:center;margin-top:10px}
+  .swatches i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+
+  /* ---------- RSVP ---------- */
+  .rsvp{background:linear-gradient(180deg,transparent,rgba(138,162,131,.18) 40%,transparent)}
+  .rsvp p.lead{max-width:560px;margin:0 auto 24px}
+  .contacts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+  .quote{position:relative;max-width:720px;margin:10px auto 0;padding:10px 20px}
+  .quote p{font-family:'Great Vibes',cursive;font-size:clamp(2rem,4.5vw,2.9rem);line-height:1.35;color:var(--green);margin:0}
+  .quote cite{display:block;font-style:normal;color:var(--maroon);margin-top:22px;font-size:.72rem}
+  .quote .qmark{display:block;font-family:'Cormorant Garamond',serif;font-size:5rem;line-height:.6;color:var(--gold)}
+
+  /* ---------- Footer ---------- */
+  footer{position:relative;text-align:center;padding:80px 20px 60px;overflow:hidden}
+  footer .monogram{font-family:'Great Vibes',cursive;font-size:4.5rem;color:var(--maroon);line-height:1}
+  footer p{margin:8px 0}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:820px){
+    .events{grid-template-columns:1fr}
+    .couple-grid{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery .photo:nth-child(2){transform:none}
+    .vine{width:170px!important}
+    .leaf-frond{width:150px}
+    .cd-box{min-width:78px;padding:16px 10px}
+    .cd-box b{font-size:2rem}
+  }
+
+  /* ---------- Phones ---------- */
+  @media (max-width:600px){
+    html,body{overflow-x:hidden;max-width:100%}
+    .butterfly{display:none}
+    .events{grid-template-columns:minmax(0,1fr)}
+    .event{min-width:0;max-width:100%}
+    .event .actions{flex-wrap:wrap}
+    body{font-size:18px}
+    .section{padding:72px 18px}
+    h2{font-size:2.6rem}
+    .caps{font-size:.66rem;letter-spacing:.22em}
+    #intro .seal{width:140px;height:140px;font-size:2.3rem;padding:0 14px}
+    #intro .intro-title .script{font-size:2.4rem}
+    .hero{padding:110px 18px 90px;min-height:auto}
+    .hero-art{width:min(78vw,300px);margin-bottom:50px}
+    .hero-mono{font-size:2.8rem;bottom:-24px;padding:4px 16px 0}
+    .hero .invite-line{font-size:1.1rem}
+    .hero .tagline{font-size:1.05rem}
+    .date-band{gap:12px;margin-top:30px}
+    .date-band .side{display:none}
+    .date-band > div{min-width:44%}
+    .date-band .big{font-size:1.8rem}
+    .scroll-cue{display:none}
+    .vine{width:120px!important;opacity:.6}
+    .leaf-frond{display:none}
+    .countdown{gap:8px;flex-wrap:nowrap}
+    .cd-box{flex:1;min-width:0;padding:14px 4px;border-radius:4px 22px 4px 22px}
+    .cd-box b{font-size:1.9rem}
+    .cd-box small{font-size:.55rem;letter-spacing:.15em}
+    .divider::before,.divider::after{width:40px}
+    .couple-feature{margin-top:10px}
+    .photo.wide{aspect-ratio:4/3;border-radius:6px 90px 6px 90px}
+    .couple-caption{font-size:2.1rem}
+    .events{gap:28px;margin-top:24px}
+    .event{padding:44px 22px 34px;border-radius:8px 60px 8px 60px}
+    .event h3{font-size:2.5rem}
+    .event .date{font-size:1.9rem}
+    .event .time{font-size:1.2rem}
+    .event .actions{gap:10px}
+    .btn{padding:11px 16px;font-size:.66rem;letter-spacing:.14em}
+    .scan img{max-width:150px}
+    .gallery{grid-template-columns:1fr;gap:22px;max-width:340px;margin-left:auto;margin-right:auto}
+    .gallery .photo{aspect-ratio:4/5;border-radius:4px 50px 4px 50px}
+    .info-grid{grid-template-columns:1fr}
+    .quote p{font-size:2rem}
+    .quote .qmark{font-size:4rem}
+    footer .monogram{font-size:3.4rem}
+  }
+  @media (max-width:360px){
+    .names,.date-band .big{font-size:1.6rem}
+    .hero-mono{font-size:2.4rem}
+    .cd-box b{font-size:1.6rem}
+    .event h3{font-size:2.2rem}
+    .event .date{font-size:1.6rem}
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .petals,.butterfly{display:none}
+    .vine path{stroke-dashoffset:0}
+    .hero *{opacity:1}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="painterly" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="warpNoise"/>
+    <feDisplacementMap in="SourceGraphic" in2="warpNoise" scale="12" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+    <feGaussianBlur in="warped" stdDeviation="1.1" result="soft"/>
+    <feColorMatrix in="soft" type="matrix" values="1.06 0.04 0 0 0.02  0.02 1.0 0.02 0 0.01  0 0.02 0.86 0 0.0  0 0 0 1 0" result="warm"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="grainRaw"/>
+    <feColorMatrix in="grainRaw" type="saturate" values="0" result="grain"/>
+    <feComposite in="warm" in2="grain" operator="arithmetic" k1="0.30" k2="0.78" k3="0.10" k4="0" result="canvas"/>
+    <feComposite in="canvas" in2="SourceAlpha" operator="in"/>
+  </filter>
+</svg>
+
+<!-- ============ Opening envelope ============ -->
+<div id="intro" aria-label="Opening invitation">
+  <button class="seal" id="sealBtn" aria-label="Open invitation">S&amp;H</button>
+  <div class="intro-title">
+    <div class="caps">Together with their families</div>
+    <span class="script">Sarath &amp; Hasika</span>
+    <div class="caps" style="margin-top:10px">Request the pleasure of your company</div>
+  </div>
+  <button class="open-btn caps" id="openBtn">Open Invitation</button>
+</div>
+
+<!-- ============ Floating decoration ============ -->
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<svg class="butterfly b1" viewBox="0 0 60 40" aria-hidden="true">
+  <g fill="#c9a16a" opacity=".85">
+    <path class="wing" d="M30 20 C18 0 2 2 4 16 C5 24 18 26 30 20Z"/>
+    <path class="wing" d="M30 20 C42 0 58 2 56 16 C55 24 42 26 30 20Z"/>
+  </g>
+  <path d="M30 20 C28 28 30 34 30 36" stroke="#5e4128" stroke-width="1.2" fill="none"/>
+</svg>
+<svg class="butterfly b2" viewBox="0 0 60 40" aria-hidden="true">
+  <g fill="#e0b3b8" opacity=".85">
+    <path class="wing" d="M30 20 C18 0 2 2 4 16 C5 24 18 26 30 20Z"/>
+    <path class="wing" d="M30 20 C42 0 58 2 56 16 C55 24 42 26 30 20Z"/>
+  </g>
+  <path d="M30 20 C28 28 30 34 30 36" stroke="#5e4128" stroke-width="1.2" fill="none"/>
+</svg>
+
+<!-- ============ Hero ============ -->
+<header class="hero" id="home">
+  <!-- Hanging vines in the corners (drawn in on load) -->
+  <svg class="vine tl" viewBox="0 0 260 300" aria-hidden="true">
+    <path d="M10 0 C30 60 -10 120 30 180 S60 260 40 300"/>
+    <path d="M70 0 C90 50 50 100 80 160 S120 230 100 280"/>
+    <path d="M120 0 C130 40 110 80 140 130"/>
+    <ellipse class="leaf-s" cx="30" cy="70" rx="14" ry="6"/>
+    <ellipse class="leaf-s" cx="50" cy="120" rx="16" ry="6"/>
+    <ellipse class="leaf-s" cx="36" cy="200" rx="14" ry="6"/>
+    <ellipse class="leaf-s" cx="82" cy="110" rx="12" ry="5"/>
+    <ellipse class="leaf-s" cx="104" cy="210" rx="13" ry="5"/>
+  </svg>
+  <svg class="vine tr" viewBox="0 0 260 300" aria-hidden="true">
+    <path d="M10 0 C30 60 -10 120 30 180 S60 260 40 300"/>
+    <path d="M70 0 C90 50 50 100 80 160 S120 230 100 280"/>
+    <ellipse class="leaf-s" cx="30" cy="70" rx="14" ry="6"/>
+    <ellipse class="leaf-s" cx="50" cy="120" rx="16" ry="6"/>
+    <ellipse class="leaf-s" cx="82" cy="110" rx="12" ry="5"/>
+  </svg>
+  <svg class="vine bl" viewBox="0 0 260 300" aria-hidden="true" style="opacity:.6">
+    <path d="M10 0 C30 60 -10 120 30 180 S60 260 40 300"/>
+    <ellipse class="leaf-s" cx="36" cy="200" rx="14" ry="6"/>
+  </svg>
+
+  <div class="caps">Save the date · You are invited</div>
+  <p class="invite-line">Warmly invite you to celebrate the wedding of</p>
+
+  <div class="hero-art">
+    <div class="arch-frame">
+      <img src="Images/S%26H.png" alt="Sarath and Hasika, painted illustration">
+    </div>
+    <span class="hero-mono">S&amp;H</span>
+  </div>
+
+  <p class="tagline">Two hearts, one story, and a lifetime of love</p>
+
+  <div class="date-band">
+    <span class="side"></span>
+    <div>
+      <div class="mini">Reception</div>
+      <div class="big">31 · 01 · 2027</div>
+      <div class="mini">Sunday · 6:00 PM</div>
+    </div>
+    <span class="side"></span>
+    <div>
+      <div class="mini">Muhurtham</div>
+      <div class="big">01 · 02 · 2027</div>
+      <div class="mini">Monday · 4:30 AM</div>
+    </div>
+    <span class="side"></span>
+  </div>
+
+  <div class="scroll-cue caps">Scroll<span></span></div>
+</header>
+
+<!-- ============ Countdown ============ -->
+<section class="section" id="countdown">
+  <div class="caps reveal">Counting down to the reception</div>
+  <h2 class="reveal d1">Until we say &ldquo;I do&rdquo;</h2>
+  <div class="countdown reveal d2">
+    <div class="cd-box"><b id="cdDays">--</b><small>Days</small></div>
+    <div class="cd-box"><b id="cdHours">--</b><small>Hours</small></div>
+    <div class="cd-box"><b id="cdMins">--</b><small>Minutes</small></div>
+    <div class="cd-box"><b id="cdSecs">--</b><small>Seconds</small></div>
+  </div>
+</section>
+
+<!-- ============ Couple ============ -->
+<section class="section" id="couple">
+  <div class="caps reveal">The couple</div>
+  <h2 class="reveal d1">With love &amp; blessings</h2>
+  <div class="divider reveal d1"><i>&#10048;</i></div>
+
+  <div class="couple-feature reveal">
+    <div class="photo arch wide">
+      <img class="art" src="Images/Sarath%20and%20Hasika.jpg" alt="Sarath and Hasika, painted illustration">
+    </div>
+    <p class="script couple-caption">Sarath &amp; Hasika</p>
+  </div>
+</section>
+
+<!-- ============ Events ============ -->
+<section class="section" id="events">
+  <div class="caps reveal">Join us for</div>
+  <h2 class="reveal d1">The celebrations</h2>
+  <div class="divider reveal d1"><i>&#10048;</i></div>
+
+  <div class="events">
+    <article class="event reveal">
+      <div class="ornament">&#10047;</div>
+      <div class="caps">Reception</div>
+      <h3>Evening Celebration</h3>
+      <div class="weekday">Sunday</div>
+      <div class="date">31 January 2027</div>
+      <div class="time">6:00 PM &ndash; 10:00 PM</div>
+      <p class="venue" data-venue>Brindavan Auditorium</p>
+      <p class="addr" data-address>Coimbatore</p>
+      <p class="notes">Dinner, music &amp; blessings</p>
+      <div class="actions">
+        <a class="btn solid" data-map href="#" target="_blank" rel="noopener">View map</a>
+        <a class="btn" data-ics="reception" href="#" download="reception.ics">Add to calendar</a>
+      </div>
+      <div class="scan">
+        <img src="calendar/reception-qr.svg" alt="QR code to add the reception to your calendar" width="150" height="150">
+        <p class="caps">Scan to add to calendar</p>
+      </div>
+    </article>
+
+    <article class="event reveal d2">
+      <div class="ornament">&#10048;</div>
+      <div class="caps">Muhurtham</div>
+      <h3>Wedding Ceremony</h3>
+      <div class="weekday">Monday</div>
+      <div class="date">1 February 2027</div>
+      <div class="time">4:30 AM &ndash; 6:00 AM</div>
+      <p class="venue" data-venue>Brindavan Auditorium</p>
+      <p class="addr" data-address>Coimbatore</p>
+      <p class="notes">Early morning auspicious ceremony</p>
+      <div class="actions">
+        <a class="btn solid" data-map href="#" target="_blank" rel="noopener">View map</a>
+        <a class="btn" data-ics="muhurtham" href="#" download="muhurtham.ics">Add to calendar</a>
+      </div>
+      <div class="scan">
+        <img src="calendar/muhurtham-qr.svg" alt="QR code to add the muhurtham to your calendar" width="150" height="150">
+        <p class="caps">Scan to add to calendar</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ Gallery ============ -->
+<section class="section" id="gallery">
+  <div class="caps reveal">Moments together</div>
+  <h2 class="reveal d1">Our story</h2>
+  <div class="divider reveal d1"><i>&#10048;</i></div>
+  <div class="gallery">
+    <div class="photo reveal"><img class="art" src="Images/Gallery%201.JPG" alt="" onerror="this.remove()"><span>Add photo<br>art/gallery-1.jpg</span></div>
+    <div class="photo reveal d1"><img class="art" src="Images/Gallery%202.jpg" alt="" onerror="this.remove()"><span>Add photo<br>art/gallery-2.jpg</span></div>
+    <div class="photo reveal d2"><img class="art" src="Images/Gallery%203.jpg" alt="" onerror="this.remove()"><span>Add photo<br>art/gallery-3.jpg</span></div>
+  </div>
+</section>
+
+<!-- ============ Details ============ -->
+<section class="section" id="details">
+  <div class="caps reveal">Good to know</div>
+  <h2 class="reveal d1">Wedding details</h2>
+  <div class="divider reveal d1"><i>&#10048;</i></div>
+  <div class="info-grid">
+    <div class="info reveal">
+      <h4>Gifts</h4>
+      <p>Presence is the greatest gift.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<section class="section rsvp" id="rsvp">
+  <blockquote class="quote reveal">
+    <span class="qmark" aria-hidden="true">&ldquo;</span>
+    <p>Two hearts, one joyful song, and a celebration made complete by the people we love.</p>
+    <cite class="caps">Sarath &amp; Hasika</cite>
+  </blockquote>
+</section>
+
+<footer>
+  <div class="monogram reveal">S &amp; H</div>
+  <p class="caps reveal d1">31 January &amp; 1 February 2027</p>
+  <p class="reveal d2" style="font-style:italic">With love, Sarath &amp; Hasika</p>
+</footer>
+
+<script>
+/* =========================================================
+   EDIT YOUR DETAILS HERE
+   ========================================================= */
+const WEDDING = {
+  website: "https://YOUR-WEDDING-WEBSITE.com",   // TODO: replace with the real website address
+  reception: {
+    title: "Wedding Reception",
+    uid: "reception-sarath-hasika-2027",
+    start: "2027-01-31T18:00:00+05:30",   // 6:00 PM IST
+    end:   "2027-01-31T22:00:00+05:30",   // 10:00 PM IST
+    venue: "Brindavan Auditorium",
+    address: "Coimbatore",
+    details: "Dinner, music and blessings"
+  },
+  muhurtham: {
+    title: "Wedding Muhurtham",
+    uid: "muhurtham-sarath-hasika-2027",
+    start: "2027-02-01T04:30:00+05:30",   // 4:30 AM IST
+    end:   "2027-02-01T06:00:00+05:30",   // 6:00 AM IST
+    venue: "Brindavan Auditorium",
+    address: "Coimbatore",
+    details: "Early morning auspicious ceremony"
+  }
+};
+/* ========================================================= */
+
+// Fill venue & map links from config
+const cards = { reception: document.querySelectorAll('#events .event')[0], muhurtham: document.querySelectorAll('#events .event')[1] };
+Object.entries(WEDDING).forEach(([key, ev]) => {
+  const card = cards[key];
+  card.querySelector('[data-venue]').textContent = ev.venue;
+  card.querySelector('[data-address]').textContent = ev.address;
+  const q = encodeURIComponent(ev.venue + ' ' + ev.address);
+  card.querySelector('[data-map]').href = 'https://www.google.com/maps/search/?api=1&query=' + q;
+  card.querySelector('[data-ics]').href = icsUrl(ev);
+});
+
+// Build an .ics calendar file (data URI)
+function icsUrl(ev){
+  const fmt = iso => new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const lines = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding Invitation//EN','BEGIN:VEVENT',
+    'UID:' + ev.uid + '@wedding',
+    'DTSTAMP:' + fmt(new Date().toISOString()),
+    'DTSTART:' + fmt(ev.start), 'DTEND:' + fmt(ev.end),
+    'SUMMARY:' + ev.title + ' - Sarath & Hasika',
+    'LOCATION:' + ev.venue + ', ' + ev.address,
+    'DESCRIPTION:' + ev.details + '\\n\\nWebsite: ' + WEDDING.website,
+    'URL:' + WEDDING.website,
+    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY',
+    'DESCRIPTION:Reminder: ' + ev.title + ' is tomorrow',
+    'END:VALARM',
+    'END:VEVENT','END:VCALENDAR'
+  ];
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'));
+}
+
+// Open the invitation
+const openInvite = () => {
+  document.body.classList.add('opened');
+  const intro = document.getElementById('intro');
+  setTimeout(() => intro.style.display = 'none', 1400);
+};
+document.getElementById('openBtn').addEventListener('click', openInvite);
+document.getElementById('sealBtn').addEventListener('click', openInvite);
+
+// Countdown to the reception
+const target = new Date(WEDDING.reception.start).getTime();
+const els = {
+  d: document.getElementById('cdDays'),
+  h: document.getElementById('cdHours'),
+  m: document.getElementById('cdMins'),
+  s: document.getElementById('cdSecs')
+};
+let last = {};
+function tick(){
+  let diff = Math.max(0, target - Date.now());
+  const vals = {
+    d: Math.floor(diff / 86400000),
+    h: Math.floor(diff / 3600000) % 24,
+    m: Math.floor(diff / 60000) % 60,
+    s: Math.floor(diff / 1000) % 60
+  };
+  for (const k in vals){
+    if (last[k] !== vals[k]){
+      els[k].textContent = String(vals[k]).padStart(2,'0');
+      els[k].classList.remove('tick'); void els[k].offsetWidth; els[k].classList.add('tick');
+      last[k] = vals[k];
+    }
+  }
+}
+tick(); setInterval(tick, 1000);
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Falling petals & leaves
+const petalBox = document.getElementById('petals');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion){
+  for (let i = 0; i < 26; i++){
+    const p = document.createElement('div');
+    p.className = 'petal' + (i % 3 === 0 ? ' leaf' : '');
+    const size = 10 + Math.random() * 10;
+    p.style.width = size + 'px';
+    p.style.height = size * 1.4 + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (9 + Math.random() * 10) + 's';
+    p.style.animationDelay = (-Math.random() * 15) + 's';
+    petalBox.appendChild(p);
+  }
+}
+</script>
+</body>
+</html>
